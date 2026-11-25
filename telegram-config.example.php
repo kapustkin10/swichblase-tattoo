@@ -1,0 +1,5 @@
+<?php
+return [
+  'bot_token' => 'PUT_BOT_TOKEN_HERE',
+  'chat_id' => 'PUT_CHAT_ID_HERE',
+];

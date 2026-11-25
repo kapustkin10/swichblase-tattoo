@@ -1,0 +1,1 @@
+.footer{position:relative;z-index:2;min-height:100px;padding:25px var(--page-gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(180deg,#111,#090909);color:var(--color-muted);font-size:9px}.footer__logo{font:700 27px var(--font-main);letter-spacing:-.1em;color:var(--color-text)}.footer>a:last-child{color:var(--color-text)}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>NOIR — Tattoo Try-On</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/pages/try-on-modal.css">
+<script src="src/js/try-on-modal.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="index.html">NOIR<span>.</span></a><small>INTERACTIVE TATTOO FITTING</small><a href="index.html">← НА ГЛАВНУЮ</a></header>
+<main class="tryon">
+  <p class="eyebrow">DIGITAL TATTOO FITTING / BETA</p>
+  <h1>CHOOSE YOUR<br><em>CANVAS.</em></h1>
+  <p class="lead">Выбери часть тела, на которую хочешь примерить татуировку.</p>
+  <section class="gender-picker" aria-label="Выбор модели тела">
+    <div class="model-picker__top"><span>01 / ВЫБЕРИ ТИП ТЕЛА</span><small>НАВЕДИ, ЧТОБЫ ОСТАНОВИТЬ ВРАЩЕНИЕ</small></div>
+    <div class="gender-cards">
+      <button class="gender-card gender-card--male" data-gender-card="male" type="button" aria-label="Выбрать мужское тело">
+        <span class="gender-card__glow"></span><canvas class="gender-card__canvas" data-preview="male"></canvas>
+        <span class="gender-card__caption"><b>МУЖСКОЕ ТЕЛО</b><small>MALE MODEL</small></span>
+        <span class="gender-card__select">ВЫБРАТЬ →</span>
+      </button>
+      <button class="gender-card gender-card--female" data-gender-card="female" type="button" aria-label="Выбрать женское тело">
+        <span class="gender-card__glow"></span><canvas class="gender-card__canvas" data-preview="female"></canvas>
+        <span class="gender-card__caption"><b>ЖЕНСКОЕ ТЕЛО</b><small>FEMALE MODEL</small></span>
+        <span class="gender-card__select">ВЫБРАТЬ →</span>
+      </button>
+    </div>
+  </section>
+  <div class="model-picker" id="body-part-picker" hidden>
+    <div class="model-picker__top"><span>02 / ВЫБЕРИ ОБЛАСТЬ</span><small id="chosen-gender-label">МОДЕЛЬ ВЫБРАНА</small></div>
+    <button class="body-part body-part--full is-active" data-part="Вся модель" data-model-part="full" type="button">
+      <canvas class="body-part__preview body-part__preview--full" data-part-preview="full" aria-hidden="true"></canvas>
+      <span class="body-part__caption"><b>Вся модель</b><small>FULL BODY MODEL</small></span>
+    </button>
+  </div>
+  <p class="lead lead--parts" id="parts-heading" hidden>03 / ИЛИ ВЫБЕРИ ОТДЕЛЬНУЮ ЧАСТЬ ТЕЛА</p>
+  <div class="body-grid" id="body-grid" aria-label="Выбор части тела" hidden>
+    <button class="body-part" data-part="Голова и шея" data-model-part="head" type="button"><canvas class="body-part__preview" data-part-preview="head" aria-hidden="true"></canvas><span class="body-part__caption"><b>Голова и шея</b><small>HEAD &amp; NECK</small></span></button>
+    <button class="body-part" data-part="Корпус" data-model-part="torso" type="button"><canvas class="body-part__preview" data-part-preview="torso" aria-hidden="true"></canvas><span class="body-part__caption"><b>Корпус</b><small>TORSO</small></span></button>
+    <button class="body-part" data-part="Левая рука" data-model-part="arm_left" type="button"><canvas class="body-part__preview" data-part-preview="arm_left" aria-hidden="true"></canvas><span class="body-part__caption"><b>Левая рука</b><small>LEFT ARM</small></span></button>
+    <button class="body-part" data-part="Правая рука" data-model-part="arm_right" type="button"><canvas class="body-part__preview" data-part-preview="arm_right" aria-hidden="true"></canvas><span class="body-part__caption"><b>Правая рука</b><small>RIGHT ARM</small></span></button>
+    <button class="body-part" data-part="Левая нога" data-model-part="leg_left" type="button"><canvas class="body-part__preview" data-part-preview="leg_left" aria-hidden="true"></canvas><span class="body-part__caption"><b>Левая нога</b><small>LEFT LEG</small></span></button>
+    <button class="body-part" data-part="Правая нога" data-model-part="leg_right" type="button"><canvas class="body-part__preview" data-part-preview="leg_right" aria-hidden="true"></canvas><span class="body-part__caption"><b>Правая нога</b><small>RIGHT LEG</small></span></button>
+  </div>
+</main>
+
+<div class="tattoo-modal" id="tattoo-modal" aria-hidden="true">
+  <div class="tattoo-modal__backdrop" data-close></div>
+  <section class="tattoo-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header class="tattoo-dialog__header">
+      <div><p class="eyebrow">TATTOO PREPARATION</p><h2 id="modal-title">Эскиз: <span id="selected-part">—</span></h2></div>
+      <button class="icon-button" type="button" aria-label="Закрыть" data-close>×</button>
+    </header>
+    <div class="tattoo-dialog__body">
+      <aside class="editor-tools">
+        <label class="upload"><input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp"><b>＋ ЗАГРУЗИТЬ ЭСКИЗ</b><small>PNG, JPG, WEBP</small></label>
+        <p class="tool-label">ИНСТРУМЕНТЫ</p>
+        <button class="tool is-active" data-tool="crop" type="button"><span>□</span><b>Обрезка по граням</b><small>Перетаскивай края рамки</small></button>
+        <button class="tool" data-tool="lasso" type="button"><span>〰</span><b>Свободное выделение</b><small>Обведи форму эскиза</small></button>
+        <div class="tool-actions">
+          <button class="action action--primary" id="apply-crop" type="button" disabled>ПРИМЕНИТЬ ОБРЕЗКУ</button>
+          <button class="action" id="convert-png" type="button" disabled>КОНВЕРТИРОВАТЬ В PNG</button>
+          <button class="action action--primary" id="apply-to-model" type="button" disabled>ПЕРЕЙТИ К ПРИМЕРКЕ →</button>
+          <button class="action" id="reset-editor" type="button" disabled>СБРОСИТЬ</button>
+          <button class="action action--download" id="download-png" type="button" disabled>СКАЧАТЬ PNG ↓</button>
+        </div>
+      </aside>
+      <div class="editor-preview">
+        <div class="preview-top"><span id="image-status">NO IMAGE LOADED</span><span>PREVIEW / EDIT</span></div>
+        <div class="canvas-stage" id="canvas-stage">
+          <div class="empty-state" id="empty-state"><b>＋</b><strong>Загрузи изображение</strong><small>Файл останется на твоём устройстве</small></div>
+          <div class="canvas-holder" id="canvas-holder"><canvas id="editor-canvas"></canvas><div class="crop-frame" id="crop-frame" hidden><i class="crop-handle crop-handle--nw" data-handle="nw"></i><i class="crop-handle crop-handle--ne" data-handle="ne"></i><i class="crop-handle crop-handle--sw" data-handle="sw"></i><i class="crop-handle crop-handle--se" data-handle="se"></i><i class="crop-edge crop-edge--n" data-handle="n"></i><i class="crop-edge crop-edge--s" data-handle="s"></i><i class="crop-edge crop-edge--w" data-handle="w"></i><i class="crop-edge crop-edge--e" data-handle="e"></i></div></div>
+        </div>
+        <div class="preview-hint" id="editor-hint">Сначала загрузи эскиз.</div>
+      </div>
+    </div>
+    <footer class="tattoo-dialog__footer"><span>LOCAL IMAGE PROCESSING · NO UPLOAD</span><button type="button" class="action" data-close>ВЫБРАТЬ ДРУГУЮ ЧАСТЬ ТЕЛА</button></footer>
+  </section>
+</div>
+
+<div class="fit-modal" id="fit-modal" aria-hidden="true">
+  <div class="fit-modal__backdrop" data-fit-close></div>
+  <section class="fit-dialog" role="dialog" aria-modal="true" aria-labelledby="fit-title">
+    <header class="fit-dialog__header">
+      <div><p class="eyebrow">NOIR / 3D TATTOO FITTING</p><h2 id="fit-title">ПРИМЕРКА НА МОДЕЛИ</h2></div>
+      <button class="icon-button" type="button" aria-label="Закрыть" data-fit-close>×</button>
+    </header>
+    <div class="fit-dialog__layout">
+      <aside class="fit-controls">
+        <p class="fit-upload">ЭСКИЗ ПЕРЕДАН ИЗ РЕДАКТОРА</p>
+        <p class="tool-label">РАЗМЕР</p>
+        <input id="tattoo-size" type="range" min="0.05" max="0.8" step="0.01" value="0.33">
+        <p class="tool-label">ПОВОРОТ</p>
+        <input id="tattoo-rotation" type="range" min="-180" max="180" step="1" value="0">
+        <button class="action action--primary" id="place-tattoo" type="button" disabled>НАНЕСТИ / ОБНОВИТЬ ТАТУИРОВКУ</button>
+        <button class="action" id="remove-tattoo" type="button">УБРАТЬ ТАТУИРОВКУ</button>
+        <button class="action action--primary" id="open-request-form" type="button">ОТПРАВИТЬ ЭСКИЗ МАСТЕРУ</button>
+        <p class="fit-tip">Загрузи PNG с прозрачным фоном. Татуировка наносится автоматически и занимает примерно треть высоты модели. Перетаскивай татуировку пальцем или мышью по поверхности тела. Модель вращается кнопками над ней; размер и угол меняй ползунками.</p>
+        <button class="action action--download" id="fit-reset-camera" type="button">СБРОСИТЬ РАКУРС</button>
+      </aside>
+      <div class="fit-stage-wrap">
+        <div class="fit-stage-top">
+          <span id="fit-model-name">MALE / FULL BODY</span>
+          <div class="model-rotation" aria-label="Вращение модели">
+            <label>Z <input id="model-rotate-z" type="range" min="-180" max="180" value="0" step="1"><output id="model-rotate-z-value">0°</output></label>
+          </div>
+        </div>
+        <div id="fit-stage" class="fit-stage"><div class="fit-loading" id="fit-loading">ЗАГРУЗКА 3D-МОДЕЛИ…</div></div>
+        <div class="fit-stage-hint" id="fit-hint">Выбери точку на теле, чтобы разместить татуировку. Вращай модель перетаскиванием.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="src/js/tattoo-fit-3d.js"></script>
+
+<div class="request-modal" id="request-modal" aria-hidden="true">
+  <div class="request-modal__backdrop" data-request-close></div>
+  <section class="request-dialog" role="dialog" aria-modal="true" aria-labelledby="request-title">
+    <header class="request-dialog__header"><div><p class="eyebrow">NOIR / TATTOO REQUEST</p><h2 id="request-title">ОТПРАВИТЬ ЭСКИЗ</h2></div><button class="icon-button" type="button" data-request-close aria-label="Закрыть">×</button></header>
+    <div id="tattoo-share-form">
+      <div class="request-preview" id="request-preview">Эскиз и примерка на модели.</div>
+      <div class="social-share-buttons">
+        <button class="action action--primary" type="button" data-share="telegram">TELEGRAM</button>
+        
+        
+      </div>
+      <p class="request-status" id="request-status" role="status">Текст и место нанесения мастер уточнит в чате.</p>
+      <p class="share-note">На телефоне откроется системное меню «Поделиться» с PNG. Выбери нужное приложение. Если оно не поддерживает передачу файла, эскиз сохранится отдельно.</p>
+    </div>
+  </section>
+</div>
+<script src="src/js/tattoo-request.js"></script>
+</body></html>
